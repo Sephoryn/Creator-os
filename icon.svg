@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Creator OS icon</title>
+  <desc id="desc">Monogramme D pour Devenir son propre exemple.</desc>
+  <rect width="512" height="512" rx="112" fill="#1d1a17"/>
+  <circle cx="256" cy="256" r="176" fill="#f6f3ee" opacity="0.08"/>
+  <path d="M170 126h94c86 0 146 54 146 130s-60 130-146 130h-94V126Zm76 70v120h20c43 0 69-24 69-60s-26-60-69-60h-20Z" fill="#fffdfa"/>
+  <path d="M142 394c76-18 145-14 228 0" fill="none" stroke="#c7a96b" stroke-width="18" stroke-linecap="round"/>
+  <path d="M142 118c54 22 117 25 228 0" fill="none" stroke="#6c2534" stroke-width="18" stroke-linecap="round"/>
+</svg>

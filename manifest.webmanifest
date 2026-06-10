@@ -1,0 +1,50 @@
+{
+  "name": "Devenir son propre exemple - Creator OS",
+  "short_name": "Creator OS",
+  "description": "Un systeme personnel pour capturer, organiser et publier une transformation documentee.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f3ee",
+  "theme_color": "#1d1a17",
+  "categories": ["productivity", "lifestyle", "social"],
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Capturer une idee",
+      "short_name": "Capture",
+      "description": "Ajouter rapidement une idee de contenu.",
+      "url": "./index.html#quick-capture",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Videos",
+      "short_name": "Videos",
+      "description": "Ouvrir le pipeline video.",
+      "url": "./index.html#pipeline",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

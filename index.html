@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1d1a17" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Creator OS" />
+    <meta
+      name="description"
+      content="Creator OS personnel pour capturer, organiser et publier une transformation documentee."
+    />
+    <title>Devenir son propre exemple</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigation principale">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <div>
+            <p class="brand-kicker">Content OS</p>
+            <h1>Devenir son propre exemple</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="navList"></nav>
+
+        <div class="sidebar-note">
+          <p>Territoire</p>
+          <strong>Transformation reelle, creation, identite.</strong>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu">
+            <span></span>
+            <span></span>
+          </button>
+          <div>
+            <p class="eyebrow" id="currentDate"></p>
+            <h2 id="sectionTitle">Tableau de bord</h2>
+          </div>
+          <div class="topbar-actions">
+            <div class="search-box">
+              <input id="globalSearch" type="search" placeholder="Rechercher..." />
+            </div>
+            <button class="ghost-button" id="exportButton">Exporter</button>
+          </div>
+        </header>
+
+        <section class="filter-bar" aria-label="Filtres de contenu">
+          <label>
+            Trier
+            <select id="sortMode">
+              <option value="pinned">Epingles d'abord</option>
+              <option value="newest">Plus recents</option>
+              <option value="oldest">Plus anciens</option>
+              <option value="az">A-Z</option>
+            </select>
+          </label>
+          <label>
+            Tag
+            <input id="tagFilter" placeholder="Tous les tags" />
+          </label>
+          <label class="switch-row">
+            <input id="showArchived" type="checkbox" />
+            Afficher archives
+          </label>
+        </section>
+
+        <section class="view active" data-view="dashboard">
+          <div class="hero-panel">
+            <div>
+              <p class="eyebrow">MVP personnel</p>
+              <h3>Un espace calme pour capturer, transformer et publier ton chemin.</h3>
+              <p>
+                Ton systeme relie tes idees, tes histoires, ton journal et ton pipeline TikTok
+                autour d'un fil rouge : devenir ton propre exemple.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="primary-button" data-open="quick-capture">Capturer une idee</button>
+              <button class="secondary-button" data-open="calendar">Planifier</button>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Aujourd'hui</p>
+                  <h3>Journal rapide</h3>
+                </div>
+              </div>
+              <textarea id="dailyReflection" placeholder="Ce que cette journee est en train de m'apprendre..."></textarea>
+              <button class="primary-button" id="saveDailyReflection">Enregistrer</button>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Priorite</p>
+                  <h3>Prochaine video a filmer</h3>
+                </div>
+              </div>
+              <div id="nextVideo" class="empty-state"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-view="quick-capture">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Capture rapide</p>
+                  <h3>Transformer une pensee en matiere a contenu</h3>
+                </div>
+              </div>
+              <form class="form" data-form="ideas">
+                <label>
+                  Idee brute
+                  <textarea name="title" required placeholder="Ex : Je ne suis pas perdue, je suis en construction."></textarea>
+                </label>
+                <label>
+                  Contexte
+                  <input name="context" placeholder="Emotion, situation, moment de vie..." />
+                </label>
+                <label>
+                  Serie
+                  <input name="series" list="seriesOptions" value="Devenir mon propre exemple" />
+                  <datalist id="seriesOptions">
+                    <option value="Devenir mon propre exemple"></option>
+                    <option value="Je pars de zero"></option>
+                    <option value="Se chercher sans se perdre"></option>
+                    <option value="Marketing humain"></option>
+                    <option value="Notes a moi-meme"></option>
+                    <option value="Creer une belle vie avec ce que j'ai"></option>
+                  </datalist>
+                </label>
+                <label>
+                  Tags
+                  <input name="tags" placeholder="identite, doute, confiance..." />
+                </label>
+                <button class="primary-button" type="submit">Ajouter l'idee</button>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Idees recentes</p>
+                  <h3>A transformer</h3>
+                </div>
+              </div>
+              <div class="item-list" data-list="ideas"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-view="story-bank">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Story Bank</p>
+                  <h3>Ajouter une histoire</h3>
+                </div>
+              </div>
+              <form class="form" data-form="stories">
+                <label>
+                  Moment ou situation
+                  <input name="title" required placeholder="Ex : Le jour ou j'ai compris que je partais de zero." />
+                </label>
+                <label>
+                  Type
+                  <input name="category" list="storyCategories" value="Declic" />
+                  <datalist id="storyCategories">
+                    <option value="Moment difficile"></option>
+                    <option value="Declic"></option>
+                    <option value="Erreur"></option>
+                    <option value="Reve"></option>
+                    <option value="Peur"></option>
+                    <option value="Changement de direction"></option>
+                    <option value="Apprentissage"></option>
+                    <option value="Victoire"></option>
+                  </datalist>
+                </label>
+                <label>
+                  Lecon / message
+                  <textarea name="lesson" placeholder="Ce que cette histoire peut apprendre a quelqu'un..."></textarea>
+                </label>
+                <label>
+                  Tags
+                  <input name="tags" placeholder="argent, flou, courage..." />
+                </label>
+                <button class="primary-button" type="submit">Ajouter a la Story Bank</button>
+              </form>
+            </section>
+            <section class="panel wide-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Reservoir</p>
+                  <h3>Histoires disponibles</h3>
+                </div>
+              </div>
+              <div class="item-list" data-list="stories"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-view="calendar">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Calendrier TikTok</p>
+                  <h3>Planifier une publication</h3>
+                </div>
+              </div>
+              <form class="form" data-form="calendar">
+                <label>
+                  Date
+                  <input name="date" type="date" required />
+                </label>
+                <label>
+                  Titre / idee
+                  <input name="title" required placeholder="Ex : Je pars de zero, mais pas de rien." />
+                </label>
+                <label>
+                  Format
+                  <select name="format">
+                    <option>Face camera</option>
+                    <option>Voice-over esthetique</option>
+                    <option>Journal de bord</option>
+                    <option>Mini-storytelling</option>
+                    <option>Bilan de semaine</option>
+                  </select>
+                </label>
+                <button class="primary-button" type="submit">Planifier</button>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">A venir</p>
+                  <h3>Publications planifiees</h3>
+                </div>
+              </div>
+              <div class="item-list" data-list="calendar"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-view="hooks">
+          <div class="bank-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Banque de hooks</p>
+                  <h3>Accroches qui ouvrent une boucle</h3>
+                </div>
+              </div>
+              <form class="inline-form" data-form="hooks">
+                <input name="title" required placeholder="Ex : Je ne suis pas perdue, je suis en construction." />
+                <input name="tags" placeholder="Tags" />
+                <button class="primary-button" type="submit">Ajouter</button>
+              </form>
+              <div class="item-list compact" data-list="hooks"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-view="quotes">
+          <div class="bank-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Banque de citations</p>
+                  <h3>Phrases signature</h3>
+                </div>
+              </div>
+              <form class="inline-form" data-form="quotes">
+                <input name="title" required placeholder="Ex : Partir de zero, mais pas de rien." />
+                <input name="tags" placeholder="Tags" />
+                <button class="primary-button" type="submit">Ajouter</button>
+              </form>
+              <div class="item-list compact" data-list="quotes"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-view="journal">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Journal quotidien</p>
+                  <h3>Ce que cette phase m'apprend</h3>
+                </div>
+              </div>
+              <form class="form" data-form="journal">
+                <label>
+                  Date
+                  <input name="date" type="date" required />
+                </label>
+                <label>
+                  Humeur
+                  <input name="mood" placeholder="Ex : determinee, perdue, calme..." />
+                </label>
+                <label>
+                  Note
+                  <textarea name="title" required placeholder="Aujourd'hui, je comprends que..."></textarea>
+                </label>
+                <button class="primary-button" type="submit">Ajouter au journal</button>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Archives</p>
+                  <h3>Entrees recentes</h3>
+                </div>
+              </div>
+              <div class="item-list" data-list="journal"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-view="progress">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Tracker de progression</p>
+                <h3>Les petites preuves que tu avances</h3>
+              </div>
+            </div>
+            <div class="progress-grid" id="progressGrid"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="pipeline">
+          <div class="kanban" id="pipelineBoard"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

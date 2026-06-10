@@ -1,0 +1,13 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Dependencies / build outputs if the project evolves later
+node_modules/
+dist/
+build/
+.vercel/
+
+# Local editor files
+.vscode/
+.idea/
